@@ -1,0 +1,132 @@
+<!doctype html><html lang=en><meta name="robots" content="noindex,nofollow"><base href="/gulzara-demo/"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Gulzara Studio · Flowers & Gifts</title>
+<style>
+@font-face{font-family:G;src:url(u.ttf)}@font-face{font-family:G;font-style:italic;src:url(s.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#323619;background:#fffdf8;font:15px Arial}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:none;cursor:pointer;padding:0}button:hover{opacity:.75}header,nav,.row,.logo,aside,.cta,.tools{display:flex;align-items:center;justify-content:center;gap:24px}aside,footer,.cta{background:#353d1e;color:white}aside{font-size:12px;letter-spacing:1px;height:35px;gap:15px}aside b{color:#e0ba70}header{height:92px;justify-content:space-between;padding:0 5%;background:white}nav{gap:2.45vw;font-size:14px}nav button:first-child{border-bottom:1px solid #b89145;padding:7px 0}img{vertical-align:middle}.logo{gap:7px;font:32px/.96 G;letter-spacing:1px}.logo small{display:block;color:#956710;font:12px G;letter-spacing:5px;margin-top:4px}.logo em{font:italic 56px G;color:#495112;position:relative}.logo em:after{content:'✽';position:absolute;right:-4px;top:4px;color:#d7a32c;font:20px Arial}.tools button{position:relative}.tools img{width:22px}#count{position:absolute;right:-9px;top:-7px;display:grid;place-items:center;min-width:16px;height:16px;padding:0 3px;border-radius:99px;color:white;font:600 10px/1 Arial;font-variant-numeric:tabular-nums}
+#hero{height:clamp(435px,36vw,750px);background:center/cover url(hero.png);position:relative;display:flex;align-items:center;padding-left:9%;isolation:isolate}#hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff1e5bf,#fff2e580 33%,transparent 55%);z-index:-1}h1,h2,h3{font:normal 5.35vw/.98 G;margin:0}h1{letter-spacing:-.18vw;margin:21px 0 31px}i{color:#873e43}.tag,.cta{font:bold 11px Arial;letter-spacing:2.3px;text-transform:uppercase}.tag{color:#735323}.tag:before{content:'';display:inline-block;width:40px;border-top:1px solid;margin:0 13px 4px 0}.cta{padding:16px 25px;letter-spacing:1.6px;border-radius:3px}.cta img{width:19px;filter:invert(1)}#dots{position:absolute;bottom:23px;left:50%;transform:translateX(-50%)}#dots button{width:9px;height:9px;background:white;border-radius:50%;margin:6px}#dots .active{background:#384022;outline:1px solid #384022;outline-offset:3px}
+section,footer{text-align:center;padding:48px 6%}h2{font-size:clamp(34px,3.4vw,64px);margin-bottom:32px}section h2:before,section h2:after{content:'✦';color:#ba903c;font-size:17px;vertical-align:middle;margin:0 20px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2vw}.photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;margin-bottom:12px}#cats img{border-radius:50% 50% 5px 5px;aspect-ratio:1/1.08}h3,#cats button{font:25px G}#catalogue{background:#f8f4eb}.card{position:relative}.card>button:first-child{width:100%}.fav{position:absolute;right:9px;top:9px;background:white;border-radius:50%;padding:8px}.fav img{width:17px}.saved{background:#efb1ad}p{line-height:1.5}.row{flex-wrap:wrap;gap:13px;margin:18px auto}input,textarea,select{background:white;padding:12px;border:1px solid #cdcabc;border-radius:4px;max-width:100%}dialog{border:0;padding:36px;color:inherit;width:min(460px,94vw);background:#fffdf8;border-radius:9px}dialog::backdrop{background:#15170980}#close{position:absolute;right:10px;top:10px}dialog .photo{max-height:310px}dialog button{padding:7px}form>* ,dialog .cta{display:block;width:100%;margin:10px 0}#menu{display:none}
+@media(max-width:950px){nav{display:none}#menu{display:block}.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:6.4vw}#hero{padding-left:5%}}
+@media(max-width:650px){header{height:74px}.tools{gap:12px}.tools img{width:19px}.logo{font-size:22px}.logo em{display:none}.logo small{font-size:9px}.tag,aside{font-size:10px}#hero{height:570px;background-position:74% bottom;background-size:auto 330px;background-repeat:no-repeat;background-color:#fbe5d9;padding:0;align-items:start;justify-content:center;text-align:center;padding-top:40px}#hero:before{background:linear-gradient(#fbe5d9 42%,transparent 60%)}h1{font-size:12vw;margin:15px 0 21px}.cta{margin:auto;padding:14px 20px}.grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}section{padding:32px 4%}section h2:before,section h2:after{margin:0 8px;font-size:12px}#cats{display:flex;overflow:auto}#cats button{min-width:41%;font-size:21px}h3{font-size:22px}}
+header{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 #342e1812}
+section{scroll-margin-top:92px}
+
+body{background:#fffaf3;color:#472331}
+header{background:#fffcf7;height:102px;border-bottom:1px solid #dfc8aa}
+aside,.cta,#count{background:#602139}
+aside{color:#fff2da}
+.logo img{height:88px;width:76px;object-fit:contain}
+.logo{color:#363c12}
+nav a,a{color:inherit;text-decoration:none}
+nav a{padding:10px 0;border-bottom:1px solid transparent}
+nav a:hover,nav a.active{border-color:#b58844;color:#822d49}
+#hero:before{background:linear-gradient(90deg,#fff1e6ec,#fff3e79c 32%,transparent 55%)}
+#hero{padding-left:8%}
+h1{color:#4f172b}
+i{color:#962f4b}
+.cta{width:fit-content;transition:background .25s}
+.cta:hover{background:#842950;opacity:1}
+#cats{gap:2.5vw}
+#cats a{font:clamp(21px,2vw,34px) G}
+#cats img{outline:1px solid #c79959;outline-offset:5px;margin-bottom:22px;transition:transform .35s}
+#cats a:hover img{transform:translateY(-6px)}
+section{padding:54px 7% 68px}
+section h2{margin-bottom:42px}
+#contact{background:#48172a;color:#fff3e4;display:grid;grid-template-columns:1fr 1.35fr;align-items:center;text-align:left;padding:60px 10%;gap:7%}
+#contact h2:before,#contact h2:after{display:none}
+#contact h2{margin:15px 0}
+#contact .tag{color:#ebca8e}
+#contact input,#contact textarea{background:transparent;border:0;border-radius:0;border-bottom:1px solid #bd926e;color:white;padding-left:0}
+#contact ::placeholder{color:#f3dfd7}
+#contact .cta{background:#f6ddac;color:#511c30}
+#panel{margin:6vh auto;max-width:560px;padding:24px}
+#panel:has(.product){max-width:1050px}
+#panel .cta{margin:18px 0}
+#panel .row button{padding:8px}
+#panel .row{justify-content:start}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.product h2{margin:20px 0}
+.product p{font-size:17px;line-height:1.7}
+.product .photo{max-height:550px}
+.product button:not(.cta){border:1px solid #ccb192;padding:10px}
+#catalogue{background:#fffaf3}
+#results{margin-top:34px}
+.empty{grid-column:1/-1}
+#mobile{position:fixed;top:102px;width:100%;background:#fffaf3;padding:20px;z-index:4}
+#mobile a{display:block;padding:12px;font:24px G}
+[hidden]{display:none!important}
+@media(max-width:1050px){nav{display:none}#menu{display:block}}
+@media(max-width:700px){
+.logo img{width:42px;height:55px}
+.logo{font-size:20px;gap:3px}
+header{height:76px;padding:0 4%}
+#mobile{top:76px}
+#contact,.product{display:block}
+#contact{padding:40px 7%}
+#contact .cta{margin-left:0}
+#cats{display:grid;grid-template-columns:1fr 1fr;gap:25px 18px;overflow:visible}
+#cats a:last-child{grid-column:1/-1;width:48%;margin:auto}
+section{padding:36px 6%}
+.product .photo{height:310px}
+#panel{margin:10px auto}
+#query{width:100%}
+}
+@media(max-width:365px){.logo img{width:32px}.logo{font-size:17px}.tools{gap:9px}}
+.logo img{width:clamp(212px,17vw,253px);height:auto}.logo{flex:none} 
+@media(max-width:700px){.logo img{width:clamp(135px,46vw,192px)}header{gap:8px}}@media(min-width:1051px) and (max-width:1240px){nav{gap:1.6vw}header{padding:0 3%}}
+.logo{position:relative;width:clamp(234px,17vw,250px)}
+.logo img{width:100%;height:auto}
+.tagline{position:absolute;top:80%;left:31.5%;width:63.5%;text-align:center;font:italic 13px/1.1 G,serif;letter-spacing:0;white-space:nowrap;color:#394018}
+@media(max-width:700px){.logo{width:clamp(175px,52vw,216px)}.tagline{font-size:clamp(10px,2.85vw,12px);letter-spacing:-.08px}header{height:84px}#mobile{top:84px}}#hero{background-image:url(gifts.png);touch-action:pan-y pinch-zoom}
+#hero::after,.third{content:"";position:absolute;inset:0;background:inherit;z-index:-2;opacity:0;transition:opacity .65s}
+#hero::after{background-image:url(hamper.png)}
+#hero .third{background-image:url(hero.png)}
+#hero[data-slide="1"]::after,#hero[data-slide="2"] .third{opacity:1}
+#dots{display:flex;align-items:center;bottom:16px;background:#fffaf3e8;border-radius:24px;padding:0 6px}
+#dots button{background:none;width:34px;height:36px;margin:0;font:24px/1 Arial}
+#dots .point{width:26px}
+.point:before{content:"";display:block;width:7px;height:7px;border:1px solid #792d42;margin:auto;border-radius:50%}
+.point[aria-current=true]:before{background:#792d42}
+#dots .play{font-size:13px}
+#headline{font-size:min(5vw,98px)}
+@media(max-width:950px){#headline{font-size:5.6vw}}
+@media(max-width:650px){
+ #headline{font-size:min(11vw,54px)}
+ #hero,#hero::after{background-position:88% bottom}#hero:before{background:linear-gradient(#fbe5d9 42%,transparent 55%)}
+ #hero .third{background-position:74% bottom}
+}
+@media(prefers-reduced-motion:reduce){#hero::after,.third{transition:none}}
+#reviews{margin-top:65px;border-top:1px solid #d8c1ab;padding:32px 0}
+#reviews h3{font-size:36px}
+#reviews summary{cursor:pointer;text-decoration:underline;text-underline-offset:5px;padding:10px 0}
+#reviews form{max-width:560px}
+#reviews fieldset{border:0;padding:0}
+#reviews label{cursor:pointer;position:relative;display:inline-block;font-size:34px;padding:3px;color:#ac751f}
+#reviews input[type=radio]{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+#reviews input:focus-visible+span{outline:2px solid #602139}
+#reviews fieldset:not(:has(:checked)) label,#reviews label:has(:checked)~label{color:#d4c6b7}
+#reviews fieldset:has(label:hover) label{color:#ac751f}
+#reviews fieldset:has(label:hover) label:hover~label{color:#d4c6b7}
+#reviews article{border-top:1px solid #dfc8aa;padding:22px 0;overflow-wrap:anywhere}
+#reviews b{color:#996714;margin:0 14px}
+#reviews time{font-size:13px}
+#reviews article p{white-space:pre-wrap}
+ .card p{margin:7px 0 0}
+.rating{display:inline-flex;gap:5px;align-items:center;font-size:14px;color:#694d50;padding:6px 8px 10px}
+.rating span{color:#c68a16;font-size:17px}
+.rating:hover{text-decoration:underline}
+#reviews{scroll-margin-top:115px}
+</style>
+<aside><b>✦</b> Complimentary gift note with every order <b>✦</b></aside>
+
+<header><button id=menu aria-label="Menu" onclick="mobile.hidden=!mobile.hidden"><img src=menu.svg alt=""></button>
+<a class=logo href="/gulzara-demo/"><img src="gulzara.png" alt="Gulzara Studio"><span class="tagline">For moments that deserve more.</span></a>
+<nav id=navbar><a href="/gulzara-demo/">Home</a><a href="/gulzara-demo/shop">Shop All</a><a href="/gulzara-demo/category/flowers">Flowers</a><a href="/gulzara-demo/category/gift-hampers">Gift Hampers</a><a href="/gulzara-demo/category/cakes">Cakes</a><a href="/gulzara-demo/occasions">Occasions</a><a href="/gulzara-demo/contact">Contact Us</a></nav>
+<div class=tools><a href="/gulzara-demo/search"><img src=search.svg alt=Search></a><a href="/gulzara-demo/wishlist"><img src=heart.svg alt=Wishlist></a><a style="position:relative" href="/gulzara-demo/bag"><img src=shopping-bag.svg alt=Bag><span id=count>0</span></a></div></header>
+<div id=mobile hidden></div><main></main>
+<template id=homePage><div id=hero><span class=third></span><div><div class=tag id=tag>Gulzara gifting collection</div><h1 id=headline>Some feelings<br><i>come gift-wrapped.</i></h1><button class=cta id=explore onclick="shop(slides[current][2])">Explore collection <img src=arrow-right.svg alt=""></button></div><div id=dots></div></div>
+<section><h2>Shop by Category</h2><div class=grid id=cats></div></section>
+</template>
+<template id=shopPage><section id=catalogue><h2 id=title>Studio Favourites</h2><div class=row><input id=query type=search placeholder="Search gifts" oninput="render()"><select aria-label="Collection" id=filter onchange="render()"></select><select aria-label="Budget" id=budget onchange="render()"><option value=100000>All prices</option><option value=1500>Under ₹1,500</option><option value=2500>Under ₹2,500</option></select></div><div class=grid id=results></div></section>
+</template>
+<template id=contactPage><section id=contact><div><div class=tag>Gulzara Studio</div><h2>Contact Us</h2><p>Planning a surprise or looking for a custom arrangement? Tell us what you have in mind.</p></div>
+<form onsubmit="enquire(event)"><input type=email required name=email aria-label="Email" placeholder="Your email" maxlength=254><textarea required rows=3 name=message aria-label="Message" placeholder="Your message" maxlength=1200></textarea><button class=cta>Send enquiry <img src=arrow-right.svg alt="" style="filter:none"></button><small role=status>Preview only · Enquiries are simulated. Use sample details.</small></form></section></template>
+<script src=app.js></script></html>
