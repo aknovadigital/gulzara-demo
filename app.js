@@ -66,7 +66,7 @@ function slide(n){
  if(headline.dataset.ready&&!matchMedia('(prefers-reduced-motion: reduce)').matches)headline.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:480})
  headline.dataset.ready='true'
 }
-const money=n=>'₹'+n.toLocaleString('en-IN'),photo=i=>`<img class=photo src="${products[i][2]}.jpg" alt="">`,keys=()=>Object.keys(cart),total=()=>keys().reduce((a,i)=>a+products[i][1]*cart[i],0)
+const money=n=>'₹'+n.toLocaleString('en-IN'),photo=i=>`<img class=photo src="${i==4?"gifts.png":products[i][2]+".jpg"}" alt="">`,keys=()=>Object.keys(cart),total=()=>keys().reduce((a,i)=>a+products[i][1]*cart[i],0)
 
 Promise.all(['/products.json','/mode'].map(u=>demoFetch(u).then(r=>r.json()))).then(([p,m])=>{
  products=p; test=m.test; save()
@@ -125,7 +125,7 @@ const descriptions=[
  'A keepsake hamper with a selection of small treats and a handwritten card.',
  'A vanilla celebration cake finished with fresh strawberries and a delicate floral trim.',
  'A round flower box filled with coral, cream and rose tones.',
- 'A pair of ribbon-tied surprises in soft blue boxes.',
+ 'A trio of keepsakes in rose and burgundy gift boxes.',
  'A romantic bouquet of tightly gathered pink ranunculus.',
  'A simple vanilla cake with swirls of ivory frosting.',
  'Three festive parcels with satin ribbons and a matching card.',
@@ -148,7 +148,7 @@ function adjust(d,max,price){
 }
 function change(i,d){cart[i]=Math.min(20,(cart[i]||0)+d);if(!cart[i])delete cart[i];save();if(path==='/bag')bag();else go('/bag')}
 function bag(){
- popup('<h2>Your bag</h2>'+(keys().length?keys().map(i=>`<div class=row><img width=48 src="${products[i][2]}.jpg">${products[i][0]} · ${money(cart[i]*products[i][1])}<div><button onclick="change(${i},-1)">−</button>${cart[i]}<button onclick="change(${i},1)">+</button></div></div>`).join('')+`<button class=cta onclick="go('/checkout')">Checkout · ${money(total())}</button>`:'Your bag is empty.')+'<button onclick="go(&quot;/shop&quot;)">Continue shopping</button>')
+ popup('<h2>Your bag</h2>'+(keys().length?keys().map(i=>`<div class=row><img width=48 src="${i==4?"gifts.png":products[i][2]+".jpg"}">${products[i][0]} · ${money(cart[i]*products[i][1])}<div><button onclick="change(${i},-1)">−</button>${cart[i]}<button onclick="change(${i},1)">+</button></div></div>`).join('')+`<button class=cta onclick="go('/checkout')">Checkout · ${money(total())}</button>`:'Your bag is empty.')+'<button onclick="go(&quot;/shop&quot;)">Continue shopping</button>')
 }
 function checkout(){
  const tomorrow=new Date(Date.now()+106200000).toISOString().slice(0,10)

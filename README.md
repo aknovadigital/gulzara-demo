@@ -1,6 +1,6 @@
 # Gulzara Studio · Option 2
 
-**Good taste. Great gifts.** A bolder take on the studio, with cobalt ribbons, butter yellow, pink and a hand-drawn underline.
+**Good taste. Great gifts.** A split layout inspired by the olive leaves and gold detailing of the Gulzara monogram.
 
 [Desktop view](previews/desktop.png) · [Mobile view](previews/mobile.png) · [View Option 1](https://aknovadigital.github.io/gulzara-demo/)
 
