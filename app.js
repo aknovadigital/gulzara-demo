@@ -23,9 +23,9 @@ let slides
 function home(){
  main.innerHTML=homePage.innerHTML+contactPage.innerHTML
  slides=[
- ['gifts.png','Some feelings<br><i>come gift-wrapped.</i>','All gifts','Explore collection'],
- ['hamper.png','A little luxury,<br><i>just because.</i>','Gift Hampers','Shop hampers'],
- ['hero.png','For the ones<br><i>who know you best.</i>','Gift Sets','Shop gift sets']
+ ['ribbon.png','Good taste.<br><i>Great gifts.</i>','All gifts','Shop all gifts'],
+ ['hamper.png','Little treats.<br><i>Big feelings.</i>','Gift Hampers','Shop hampers'],
+ ['hero.png','In full<br><i>colour.</i>','Flowers','Shop flowers']
  ]
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  let paused=motion.matches,timer,start
@@ -35,9 +35,9 @@ function home(){
  const play=dots.lastElementChild
  function schedule(){
  clearInterval(timer)
- play.textContent=paused?'▶':'Ⅱ'
+ play.textContent=paused?'▶':'II'
  play.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')
- if(!paused&&!document.hidden)timer=setInterval(()=>slide(current+1),6000)
+ if(!paused&&!document.hidden)timer=setInterval(()=>slide(current+1),8500)
  }
  function move(n){slide(n);schedule()}
  dots.firstElementChild.onclick=()=>move(current-1)
@@ -63,7 +63,8 @@ function slide(n){
  headline.innerHTML=copy
  explore.firstChild.nodeValue=cta+' '
  dots.querySelectorAll('.point').forEach((el,i)=>el.setAttribute('aria-current',String(i===current)))
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)headline.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:480})
+ if(headline.dataset.ready&&!matchMedia('(prefers-reduced-motion: reduce)').matches)headline.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:480})
+ headline.dataset.ready='true'
 }
 const money=n=>'₹'+n.toLocaleString('en-IN'),photo=i=>`<img class=photo src="${products[i][2]}.jpg" alt="">`,keys=()=>Object.keys(cart),total=()=>keys().reduce((a,i)=>a+products[i][1]*cart[i],0)
 
@@ -86,7 +87,7 @@ Promise.all(['/products.json','/mode'].map(u=>demoFetch(u).then(r=>r.json()))).t
  return
  }
  if(path==='/occasions'){
- main.innerHTML='<section><h2>Shop by Occasion</h2><div class=grid style="display:flex;flex-wrap:wrap;justify-content:center">'+[2,0,1].map(i=>`<a style="width:min(320px,100%);font:28px G" href="/gulzara-demo/category/${slug(p[i][4])}">${photo(i)}${p[i][4]}</a>`).join('')+'</div></section>'
+ main.innerHTML='<section><h2>Shop by Occasion</h2><div class=grid style="display:flex;flex-wrap:wrap;justify-content:center">'+[2,0,1].map(i=>`<a style="width:min(320px,100%);font:600 24px Studio" href="/gulzara-demo/category/${slug(p[i][4])}">${photo(i)}${p[i][4]}</a>`).join('')+'</div></section>'
  return
  }
  main.innerHTML=shopPage.innerHTML
