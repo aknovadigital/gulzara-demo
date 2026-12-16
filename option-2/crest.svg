@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-160 -186 320 372">
+<defs>
+<linearGradient id="leaf"><stop stop-color="#262f00"/><stop offset=".6" stop-color="#788d00"/><stop offset="1" stop-color="#293800"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#a76802"/><stop offset=".45" stop-color="#ffd864"/><stop offset="1" stop-color="#b77a00"/></linearGradient>
+<path id="edge" d="M0 -163 Q5 -154 26 -149 Q51 -142 58 -116 Q91 -114 94 -79 Q124 -75 126 -38 Q165 0 126 38 Q124 75 94 79 Q91 114 58 116 Q51 142 26 149 Q5 154 0 163"/>
+<g id="arch"><use href="#edge"/><use href="#edge" transform="scale(-1 1)"/></g>
+<path id="petal" d="M0 0 Q-14 -34 0 -36 Q13 -34 0 0" fill="url(#gold)" stroke="#bd7900"/>
+</defs>
+<g stroke="#d7a536" fill="none" stroke-width="2.5"><use href="#arch"/><use href="#arch" transform="scale(.967)"/></g>
+<path fill="#d7a536" d="M0 -185L7 -175L0 -163L-7 -175ZM0 185L7 175L0 163L-7 175Z"/>
+<path fill="url(#leaf)" d="M10 -85 Q7 -70 -9 -75 C-101 -91 -102 50 -28 51 Q18 55 12 21 Q12 4 -8 5 Q35 -12 30 21 Q25 60 -30 54 C-130 44 -86 -97 -10 -78 Q5 -73 10 -85"/>
+<path fill="none" stroke="url(#gold)" stroke-width="5" d="M-15 97 C67 67 19 -76 -68 -23 Q-125 18 -62 51 Q-22 63 -25 87"/>
+<path stroke="#475700" stroke-width="3" fill="none" d="M-15 97 Q48 75 43 0 Q31 -30 50 -56"/>
+<path fill="url(#leaf)" d="M41 -18 Q28 -52 64 -47 Q44 -40 41 -18 M43 -2 Q73 -17 66 -47 Q84 -14 43 -2 M43 15 Q61 -21 70 5 Q56 -6 43 15 M39 40 Q48 5 85 2 Q76 36 39 40 M-25 88 Q-31 67 -52 67 Q-67 61 -69 46 Q-23 57 -25 88"/>
+<g transform="translate(47 -55) rotate(18)"><use href="#petal" transform="rotate(-60)"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(-30)"/><use href="#petal" transform="rotate(30)"/><use href="#petal"/><circle r="6" fill="url(#leaf)"/></g></svg>
