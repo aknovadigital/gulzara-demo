@@ -1,0 +1,10 @@
+# These functions are called by shoppers who are not signed in, and by Razorpay.
+# Each one does its own checking (validated input, Razorpay signatures), so no Supabase JWT is required.
+[functions.create-order]
+verify_jwt = false
+
+[functions.verify-payment]
+verify_jwt = false
+
+[functions.razorpay-webhook]
+verify_jwt = false

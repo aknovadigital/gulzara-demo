@@ -1,4 +1,5 @@
-let products=[],cart=JSON.parse(localStorage.option2_cart||'{}'),likes=JSON.parse(localStorage.option2_likes||'[]'),current=0,test=false
+let products=[],cart=JSON.parse(localStorage.option2_cart||'{}'),likes=JSON.parse(localStorage.option2_likes||'[]'),current=0,mode='demo'
+const config=window.GULZARA_CONFIG||{},live=!!(config.supabaseUrl&&config.supabaseKey)
 
 const main=document.querySelector('main'), path=location.pathname.slice('/gulzara-demo/option-2'.length).replace(/\/$/,"")||"/", slug=x=>x.toLowerCase().replaceAll(' ','-')
 const go=url=>location.assign('/gulzara-demo/option-2'+url)
@@ -15,13 +16,14 @@ async function enquire(e){
  e.preventDefault()
  const form=e.target, status=form.querySelector('small')
  form.querySelector('button').disabled=true
- try{await post('/enquiries',Object.fromEntries(new FormData(form)));form.reset();status.textContent='Demo complete. No message was sent.'}
+ try{await post('/enquiries',Object.fromEntries(new FormData(form)));form.reset();status.textContent=live?'Thank you. We will reply by email.':'Demo complete. No message was sent.'}
  catch{status.textContent='Please check your email and message, then try again.'}
  finally{form.querySelector('button').disabled=false}
 }
 let slides
 function home(){
  main.innerHTML=homePage.innerHTML+contactPage.innerHTML
+ contactNote()
  slides=[
  ['ribbon.png','Good taste.<br><i>Great gifts.</i>','All gifts','Shop all gifts'],
  ['hamper.png','Little treats.<br><i>Big feelings.</i>','Gift Hampers','Shop hampers'],
@@ -68,12 +70,12 @@ function slide(n){
 }
 const money=n=>'₹'+n.toLocaleString('en-IN'),photo=i=>`<img class=photo src="${i==4?"gifts.png":products[i][2]+".jpg"}" alt="">`,keys=()=>Object.keys(cart),total=()=>keys().reduce((a,i)=>a+products[i][1]*cart[i],0)
 
-Promise.all(['/products.json','/mode'].map(u=>demoFetch(u).then(r=>r.json()))).then(([p,m])=>{
- products=p; test=m.test; save()
+Promise.all(['/products.json','/mode'].map(u=>api(u).then(r=>r.json()))).then(([p,m])=>{
+ products=p; mode=m.mode||"demo"; save()
  if(path==='/')return home()
  const key=path.split('/').pop()
  document.title=key.replaceAll('-',' ').toUpperCase()+' · Gulzara Studio'
- if(path==='/contact'){main.innerHTML=contactPage.innerHTML;return}
+ if(path==='/contact'){main.innerHTML=contactPage.innerHTML;contactNote();return}
  main.innerHTML='<div id=panel></div>'
  if(path.startsWith('/product/')){
  const i=p.findIndex(x=>slug(x[0])===key)
@@ -91,7 +93,7 @@ Promise.all(['/products.json','/mode'].map(u=>demoFetch(u).then(r=>r.json()))).t
  return
  }
  main.innerHTML=shopPage.innerHTML
- demoFetch('/ratings').then(r=>r.json()).then(rows=>{
+ api('/ratings').then(r=>r.json()).then(rows=>{
   ratings=new Map(rows.map(r=>[String(r.product),r]))
   render()
  }).catch(()=>{ratings=null;render()})
@@ -152,22 +154,44 @@ function bag(){
 }
 function checkout(){
  const tomorrow=new Date(Date.now()+106200000).toISOString().slice(0,10)
- popup(`<h2>Delivery details</h2><p>${test?'Razorpay test':'Demo'} order only. Use fictional details. No charge or delivery.</p><form onsubmit="submitOrder(event)">
- <input required name=name placeholder="Recipient name"><input required name=phone pattern="[6-9][0-9]{9}" placeholder="10-digit Indian mobile number"><textarea required name=address placeholder="Address, city and state"></textarea><input required pattern="[1-9][0-9]{5}" name=pin placeholder="PIN code"><label>Preferred delivery date</label><input required type=date name=date min="${tomorrow}" value="${tomorrow}"><textarea name=note placeholder="Gift note (optional)"></textarea><button class=cta>${test?'Test payment':'Place demo order'} · ${money(total())}</button><p role=alert></p></form><button onclick="go(&quot;/bag&quot;)">Back to bag</button>`)
+ const notice={demo:'Demo order only. Use fictional details. No charge or delivery.',test:'Razorpay test mode. Pay with Razorpay test cards or UPI. No real money is charged.',live:'Secure payment by Razorpay: UPI, cards, netbanking and wallets.'}[mode]
+ popup(`<h2>Checkout</h2><p>${notice}</p><form onsubmit="submitOrder(event)">
+ <label>Your details</label><input required type=email name=email autocomplete=email maxlength=254 placeholder="Your email"><input required name=buyer_phone autocomplete=tel-national inputmode=numeric pattern="[6-9][0-9]{9}" placeholder="Your 10-digit mobile number">
+ <label>Delivery details</label><input required name=name maxlength=100 placeholder="Recipient name"><input required name=phone inputmode=numeric pattern="[6-9][0-9]{9}" placeholder="Recipient's 10-digit mobile number"><textarea required name=address minlength=10 maxlength=500 placeholder="Address, city and state"></textarea><input required inputmode=numeric pattern="[1-9][0-9]{5}" name=pin placeholder="PIN code"><label>Preferred delivery date</label><input required type=date name=date min="${tomorrow}" value="${tomorrow}"><textarea name=note maxlength=500 placeholder="Gift note (optional)"></textarea><button class=cta>${mode==='demo'?'Place demo order':'Pay securely'} · ${money(total())}</button><p role=alert></p></form><button onclick="go(&quot;/bag&quot;)">Back to bag</button>`)
 }
 async function post(path,data){
- const r=await demoFetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
- if(!r.ok)throw Error()
- return r.json()
+ const r=await api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const body=await r.json().catch(()=>({}))
+ if(!r.ok)throw Error(body.error||'')
+ return body
 }
+const loadRazorpay=()=>window.Razorpay?Promise.resolve():new Promise((resolve,reject)=>{
+ const s=document.createElement('script')
+ s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=resolve
+ s.onerror=()=>{s.remove();reject(Error('Could not open the payment window. Check your connection and try again.'))}
+ document.head.append(s)
+})
 async function submitOrder(e){
  e.preventDefault()
- const btn=e.submitter;btn.disabled=true
+ const form=e.target,btn=e.submitter,alert=form.querySelector('[role=alert]')
+ btn.disabled=true;alert.textContent=''
+ const finish=text=>{cart={};save();sessionStorage.option2_receipt=text;go('/confirmation')}
  try{
- const order=await post('/order',{cart,...Object.fromEntries(new FormData(e.target))})
- function done(){cart={};save();sessionStorage.option2_receipt=(order.key?'Test payment verified':'Demo order simulated')+' · '+order.id+' · No charge or delivery.';go('/confirmation')}
- done()
- }catch{btn.disabled=false;btn.nextElementSibling.textContent='Check your details or try again later.'}
+ const details=Object.fromEntries(new FormData(form))
+ const order=await post('/order',{...details,items:keys().map(i=>({id:products[i][2],quantity:cart[i]})),total:total()})
+ if(!order.key)return finish('Demo order simulated · '+order.id+' · No charge or delivery.')
+ await loadRazorpay()
+ const paid=mode==='test'?'Test payment received':'Payment received'
+ const rzp=new Razorpay({key:order.key,amount:order.amount,currency:order.currency,order_id:order.order_id,name:'Gulzara Studio',description:'Order '+order.id,prefill:order.prefill,theme:{color:'#602139'},
+ handler:async res=>{
+ alert.textContent='Confirming your payment…'
+ try{await post('/verify',res);finish(paid+' · Order '+order.id+' · We will contact you at '+details.email+' to confirm delivery.')}
+ catch{finish(paid+' · Order '+order.id+' · We are still confirming it. Please keep this order number and contact us if you do not hear from us.')}
+ },
+ modal:{ondismiss:()=>{btn.disabled=false;if(!alert.textContent)alert.textContent='Payment not completed. You can try again.'}}})
+ rzp.on('payment.failed',r=>{alert.textContent=(r.error&&r.error.description)||'Payment failed. Please try again.'})
+ rzp.open()
+ }catch(err){btn.disabled=false;alert.textContent=err.message||'Check your details or try again later.'}
 }
 
 async function reviews(id){
@@ -183,14 +207,14 @@ async function reviews(id){
  </fieldset>
  <input name=author maxlength=50 required placeholder="Display name" aria-label="Display name">
  <textarea name=body rows=4 required maxlength=1200 placeholder="What did you think of this gift?" aria-label="Review"></textarea>
- <small>Demo reviews are visible only in this browser.</small>
- <button class=cta>Preview review</button></form></details>
+ ${live?'':'<small>Demo reviews are visible only in this browser.</small>'}
+ <button class=cta>${live?'Post review':'Preview review'}</button></form></details>
  <p class=feedback role=status></p><div class=entries></div>`
  const form=box.querySelector('form'), feedback=box.querySelector('.feedback')
  async function load(){
  const summary=box.querySelector('.summary')
  try{
- const response=await demoFetch(url)
+ const response=await api(url)
  if(!response.ok)throw Error()
  const {rows,count,average}=await response.json()
  summary.textContent=count?'★ '+average.toFixed(1)+' / 5 · '+count+' review'+(count===1?'':'s')+(count>30?' · Latest 30 shown':''):'Be the first to review this gift.'
@@ -215,7 +239,7 @@ async function reviews(id){
  await post(url,{...data,rating:Number(data.rating)})
  form.reset()
  box.querySelector('details').open=false
- feedback.textContent='Thank you. Your review is visible on this device.'
+ feedback.textContent=live?'Thank you for your review.':'Thank you. Your review is visible on this device.'
  await load()
  }catch{feedback.textContent='Could not publish your review. Please try again.'}
  finally{button.disabled=false}
@@ -223,11 +247,36 @@ async function reviews(id){
  await load()
 }
 
+// Uses the Supabase backend when config.js is filled in; otherwise everything stays a browser-only demo.
+async function api(url,options){
+ if(!live)return demoFetch(url,options)
+ const base=config.supabaseUrl.replace(/\/$/,''),headers={apikey:config.supabaseKey,'Content-Type':'application/json'}
+ const ok=data=>Response.json(data)
+ const rest=async(query,init)=>{const r=await fetch(base+'/rest/v1/'+query,{...init,headers:{...headers,Prefer:'return=minimal'}});if(!r.ok)throw Error();return r.status===201?null:r.json()}
+ const fn=name=>fetch(base+'/functions/v1/'+name,{method:'POST',headers,body:options.body})
+ if(url==='/products.json')return fetch('products.json')
+ if(url==='/mode')return ok({mode:config.payments==='live'?'live':'test'})
+ if(url==='/order')return fn('create-order')
+ if(url==='/verify')return fn('verify-payment')
+ if(url==='/enquiries'){const {email,message}=JSON.parse(options.body);await rest('enquiries',{method:'POST',body:JSON.stringify({email,message})});return ok({ok:true})}
+ if(url==='/ratings')return ok((await rest('product_ratings?select=product_id,count,average')).map(r=>({product:r.product_id,count:r.count,average:r.average})))
+ const id=Number(url.split('/').pop())
+ if(options){
+ const {author,rating,body}=JSON.parse(options.body)
+ await rest('reviews',{method:'POST',body:JSON.stringify({product_id:id,author:author.trim(),rating,body:body.trim()})})
+ return ok({ok:true})
+ }
+ const [rows,stats]=await Promise.all([rest(`reviews?select=author,rating,body,created_at&product_id=eq.${id}&order=created_at.desc&limit=30`),rest(`product_ratings?select=count,average&product_id=eq.${id}`)])
+ return ok({count:stats[0]?.count||0,average:stats[0]?.average??null,rows:rows.map(r=>({...r,created:new Date(r.created_at).toISOString().slice(0,19)}))})
+}
+function contactNote(){const note=document.querySelector('#contact small');if(live&&note)note.textContent='We usually reply within one working day.'}
+
 async function demoFetch(url,options){
  const ok=data=>Response.json(data)
  if(url==='/products.json')return fetch("products.json")
- if(url==='/mode')return ok({test:false})
+ if(url==='/mode')return ok({mode:'demo'})
  if(url==='/order')return ok({id:'DEMO-'+Date.now()})
+ if(url==='/verify')return ok({})
  if(url==='/enquiries')return ok({ok:true})
  const records=JSON.parse(localStorage.option2_demoReviews||'{}')
  const stats=rows=>({count:rows.length,average:rows.length?Math.round(rows.reduce((a,r)=>a+r.rating,0)*10/rows.length)/10:null})
